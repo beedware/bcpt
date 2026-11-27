@@ -7,6 +7,7 @@
 !/NWERC/README.md
 !/templates/**
 /templates/*/err/
+/docs/
 
 ### C ###
 # Prerequisites
@@ -175,9 +176,6 @@ instance/
 
 # Scrapy stuff:
 .scrapy
-
-# Sphinx documentation
-docs/_build/
 
 # PyBuilder
 .pybuilder/
