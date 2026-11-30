@@ -39,4 +39,5 @@ whitespace; Java and Python are hashed as written.
 
 - [KACTL (KTH Algorithm Competition Template Library)](https://github.com/kth-competitive-programming/kactl/blob/main/kactl.pdf)
 - [Competitive Programmer's Handbook by Antti Laaksonen](https://cses.fi/book/book.pdf)
-- [DevDocs](https://devdocs.io/) — searchable programming language and API documentation.
+- [DevDocs](https://devdocs.io/)
+- [UKIEPC problem booklets](UKIEPC/README.md)
