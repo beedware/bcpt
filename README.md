@@ -29,3 +29,4 @@ From a directory using one of the template Makefiles:
 
 - [KACTL (KTH Algorithm Competition Template Library)](https://github.com/kth-competitive-programming/kactl/blob/main/kactl.pdf)
 - [Competitive Programmer's Handbook by Antti Laaksonen](https://cses.fi/book/book.pdf)
+- [DevDocs](https://devdocs.io/) — searchable programming language and API documentation.
