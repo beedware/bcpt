@@ -1,38 +1,36 @@
-| Edition | PDF source                                                                            |
-| ------- | ------------------------------------------------------------------------------------- |
-| 1989    | https://archive.algo.is/icpc/nwerc/1989/problemset.pdf                                |
-| 1992    | https://archive.algo.is/icpc/nwerc/1992/problemset.pdf                                |
-| 1993    | https://archive.algo.is/icpc/nwerc/1993/problemset.pdf                                |
-| 1994    | https://archive.algo.is/icpc/nwerc/1994/problemset.pdf                                |
-| 1995    | https://archive.algo.is/icpc/nwerc/1995/problemset.pdf                                |
-| 1996    | https://archive.algo.is/icpc/nwerc/1996/problemset.pdf                                |
-| 1997    | https://archive.algo.is/icpc/nwerc/1997/ek97.pdf                                      |
-| 1998    | https://archive.algo.is/icpc/nwerc/1998/ek98.pdf                                      |
-| 1999    | https://archive.algo.is/icpc/nwerc/1999/ek99.pdf                                      |
-| 2000    | https://archive.algo.is/icpc/nwerc/2000/ek00.pdf                                      |
-| 2001    | https://archive.algo.is/icpc/nwerc/2001/ek01.pdf                                      |
-| 2002    | https://archive.algo.is/icpc/nwerc/2002/Problem.pdf                                   |
-| 2003    | https://archive.algo.is/icpc/nwerc/2003/Problemset_NWERC2003.pdf                      |
-| 2004    | https://archive.algo.is/icpc/nwerc/2004/Problemset_NWERC2004.pdf                      |
-| 2005    | https://www.csc.kth.se/contest/nwerc/2005/results/nwerc05.pdf                         |
-| 2006    | https://www.csc.kth.se/contest/nwerc/2006/problems/nwerc06.pdf                        |
-| 2007    | https://archive.algo.is/icpc/nwerc/2007/nwerc07-problemset.pdf                        |
-| 2008    | https://archive.algo.is/icpc/nwerc/2008/nwerc08-problemset.pdf                        |
-| 2009    | https://archive.algo.is/icpc/nwerc/2009/nwerc09.pdf                                   |
-| 2010    | https://archive.algo.is/icpc/nwerc/2010/nwerc2010-problemset.pdf                      |
-| 2011    | https://archive.algo.is/icpc/nwerc/2011/nwerc2011-problemset_2.pdf                    |
-| 2012    | https://2012.nwerc.eu/media/NWERC_2012_ProblemSet_FINAL.pdf                           |
-| 2013    | https://2013.nwerc.eu/media/filer_public/2013/11/24/nwerc_2013_problemset_contest.pdf |
-| 2014    | https://archive.algo.is/icpc/nwerc/2014/nwerc2014problems.pdf                         |
-| 2015    | https://archive.algo.is/icpc/nwerc/2015/nwerc2015problems.pdf                         |
-| 2016    | https://archive.algo.is/icpc/nwerc/2016/nwerc2016problems.pdf                         |
-| 2017    | https://archive.algo.is/icpc/nwerc/2017/nwerc2017problems.pdf                         |
-| 2018    | https://archive.algo.is/icpc/nwerc/2018/nwerc2018problems.pdf                         |
-| 2019    | https://archive.algo.is/icpc/nwerc/2019/nwerc2019problems.pdf                         |
-| 2020    | https://2020.nwerc.eu/files/nwerc2020problems.pdf                                     |
-| 2021    | https://2021.nwerc.eu/files/nwerc2021problems.pdf                                     |
-| 2022    | https://2022.nwerc.eu/main/problem-set.pdf                                            |
-| 2023    | https://2023.nwerc.eu/main/problem-set.pdf                                            |
-| 2024    | https://2024.nwerc.eu/main/problem-set.pdf                                            |
-| 2025    | https://2025.nwerc.eu/problem-set.pdf                                                 |
-| 2026    | https://2026.nwerc.eu/nwerc2026-problemset.pdf                                        |
+- [1989](https://archive.algo.is/icpc/nwerc/1989/problemset.pdf)
+- [1992](https://archive.algo.is/icpc/nwerc/1992/problemset.pdf)
+- [1993](https://archive.algo.is/icpc/nwerc/1993/problemset.pdf)
+- [1994](https://archive.algo.is/icpc/nwerc/1994/problemset.pdf)
+- [1995](https://archive.algo.is/icpc/nwerc/1995/problemset.pdf)
+- [1996](https://archive.algo.is/icpc/nwerc/1996/problemset.pdf)
+- [1997](https://archive.algo.is/icpc/nwerc/1997/ek97.pdf)
+- [1998](https://archive.algo.is/icpc/nwerc/1998/ek98.pdf)
+- [1999](https://archive.algo.is/icpc/nwerc/1999/ek99.pdf)
+- [2000](https://archive.algo.is/icpc/nwerc/2000/ek00.pdf)
+- [2001](https://archive.algo.is/icpc/nwerc/2001/ek01.pdf)
+- [2002](https://archive.algo.is/icpc/nwerc/2002/Problem.pdf)
+- [2003](https://archive.algo.is/icpc/nwerc/2003/Problemset_NWERC2003.pdf)
+- [2004](https://archive.algo.is/icpc/nwerc/2004/Problemset_NWERC2004.pdf)
+- [2005](https://www.csc.kth.se/contest/nwerc/2005/results/nwerc05.pdf)
+- [2006](https://www.csc.kth.se/contest/nwerc/2006/problems/nwerc06.pdf)
+- [2007](https://archive.algo.is/icpc/nwerc/2007/nwerc07-problemset.pdf)
+- [2008](https://archive.algo.is/icpc/nwerc/2008/nwerc08-problemset.pdf)
+- [2009](https://archive.algo.is/icpc/nwerc/2009/nwerc09.pdf)
+- [2010](https://archive.algo.is/icpc/nwerc/2010/nwerc2010-problemset.pdf)
+- [2011](https://archive.algo.is/icpc/nwerc/2011/nwerc2011-problemset_2.pdf)
+- [2012](https://2012.nwerc.eu/media/NWERC_2012_ProblemSet_FINAL.pdf)
+- [2013](https://2013.nwerc.eu/media/filer_public/2013/11/24/nwerc_2013_problemset_contest.pdf)
+- [2014](https://archive.algo.is/icpc/nwerc/2014/nwerc2014problems.pdf)
+- [2015](https://archive.algo.is/icpc/nwerc/2015/nwerc2015problems.pdf)
+- [2016](https://archive.algo.is/icpc/nwerc/2016/nwerc2016problems.pdf)
+- [2017](https://archive.algo.is/icpc/nwerc/2017/nwerc2017problems.pdf)
+- [2018](https://archive.algo.is/icpc/nwerc/2018/nwerc2018problems.pdf)
+- [2019](https://archive.algo.is/icpc/nwerc/2019/nwerc2019problems.pdf)
+- [2020](https://2020.nwerc.eu/files/nwerc2020problems.pdf)
+- [2021](https://2021.nwerc.eu/files/nwerc2021problems.pdf)
+- [2022](https://2022.nwerc.eu/main/problem-set.pdf)
+- [2023](https://2023.nwerc.eu/main/problem-set.pdf)
+- [2024](https://2024.nwerc.eu/main/problem-set.pdf)
+- [2025](https://2025.nwerc.eu/problem-set.pdf)
+- [2026](https://2026.nwerc.eu/nwerc2026-problemset.pdf)
