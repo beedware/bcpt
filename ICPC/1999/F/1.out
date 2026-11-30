@@ -1,0 +1,8 @@
+Case 1: robot's hand is at (0.000,-15.000,25.000)
+Case 2: robot's hand is at (0.707,0.000,0.707)
+Case 3: robot's hand is at (0.000,-0.707,1.707)
+Case 4: robot's hand is at (10.000,0.000,0.000)
+Case 5: robot's hand is at (1.000,-1.000,1.000)
+Case 6: robot's hand is at (1.207,-0.707,1.207)
+Case 7: servo 4 attempts to move arm below floor
+Case 8: servo 8 causes link collision

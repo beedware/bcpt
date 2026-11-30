@@ -1,0 +1,11 @@
+Case 1
+Number of shuffles = 1
+Error in shuffle 1 at location 4
+Case 2
+Number of shuffles = 1
+No error in any shuffle
+Case 3
+Number of shuffles = 9
+Error in shuffle 3 at location 3
+Error in shuffle 7 at location 11
+Error in shuffle 8 at location 38

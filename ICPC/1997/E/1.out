@@ -1,0 +1,19 @@
+Scenario 1
+
+Driver 1
+  Bag #1 from station A to station B
+  Bag #2 from station B to station C
+  Bag #7 from station C to station A
+  Total delivery time: 0920
+  Total workday time: 0935
+
+Driver 2
+  Bag #3 from station A to station C
+   -->Transit without delivery from station C to station B
+  Bag #5 from station B to station C
+  Total delivery time: 0520
+  Total workday time: 0905
+
+Undelivered Bags:
+  Bag #8 remains at station D
+  Bag #6 remains at station B

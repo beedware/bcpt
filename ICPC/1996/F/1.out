@@ -1,0 +1,14 @@
+NTA # 1
+accept bba
+reject aaaaa
+reject abab
+accept babbba
+reject a
+accept baaab
+accept abbbaba
+accept baba
+reject bcbab
+
+NTA # 2
+reject abc
+accept cbc

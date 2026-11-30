@@ -1,0 +1,11 @@
+Case 1
+Number of lots with perimeter consisting of 4 surveyor's lines = 1
+Number of lots with perimeter consisting of 6 surveyor's lines = 1
+Number of lots with perimeter consisting of 7 surveyor's lines = 1
+Total number of lots = 3
+
+Case 2
+Number of lots with perimeter consisting of 4 surveyor's lines = 1
+Number of lots with perimeter consisting of 5 surveyor's lines = 4
+Number of lots with perimeter consisting of 6 surveyor's lines = 3
+Total number of lots = 8

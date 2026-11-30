@@ -1,0 +1,10 @@
+Paragraph 1
+   Line 1: AAA ... BBB (10 whitespace)
+   Line 2: CCC ... ABC (14 whitespace)
+   Line 3: CBA ... CBA (32 whitespace)
+   Line 4: AABC ... AABC (2 whitespace)
+   Line 5: CACA (-10 whitespace)
+Paragraph 2
+   Line 1: AAA ... CCC (4 whitespace)
+   Line 2: ABC ... AABC (26 whitespace)
+   Line 3: CACA ... CACA (62 whitespace)
