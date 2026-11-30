@@ -5,6 +5,9 @@
 !/*/**/Main.java
 !/*/**/main.c
 !/NWERC/README.md
+!/NWERC/_judge.py
+!/NWERC/*/*/interact.py
+!/NWERC/*/*/README.md
 /docs/
 
 ### C ###

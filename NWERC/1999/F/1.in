@@ -1,0 +1,5 @@
+4
+H
+(not A and not not A)
+(((B and C) or (D and B)) => (A or B))
+((not (not E or (B or C)) or G) and not (((not E or B) or C) and G))

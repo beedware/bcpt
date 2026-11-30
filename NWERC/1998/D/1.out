@@ -1,0 +1,25 @@
+Ones       : 3
+Twos       : 6
+Threes     : 9
+Fours      : 8
+Fives      : 5
+Sixes      : 0
+3-Of-A-Kind: 12
+4-Of-A-Kind: 0
+Yahtzee    : 0
+Chance     : 15
+Total      : 58
+
+------------
+
+Ones       : 0
+Twos       : 0
+Threes     : 0
+Fours      : 0
+Fives      : 0
+Sixes      : 30
+3-Of-A-Kind: 30
+4-Of-A-Kind: 30
+Yahtzee    : 50
+Chance     : 30
+Total      : 170

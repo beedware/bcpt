@@ -1,0 +1,4 @@
+rename abFile*.c bprog*.cxx
+mv abFile001.c bprog001.cxx
+mv abFile.c bprog.cxx
+mv abFileprog.c bprogprog.cxx
