@@ -1,13 +1,47 @@
 #!/usr/bin/env python3
 """Local judge for Hasty Haul."""
 
-from pathlib import Path
+import argparse
+import json
 import math
 import re
+import subprocess
 import sys
+from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from _judge import JudgeError, require, run_judge
+
+class JudgeError(Exception):
+    pass
+
+
+def require(condition, message):
+    if not condition:
+        raise JudgeError(message)
+
+
+class Passes:
+    def __init__(self, command, timeout, trace):
+        self.command = command
+        self.timeout = timeout
+        self.trace = trace
+        self.number = 0
+
+    def run(self, data):
+        self.number += 1
+        if self.trace:
+            print(f"Pass {self.number} input:\n{data}", end="", file=sys.stderr)
+        try:
+            result = subprocess.run(
+                self.command, input=data, text=True, stdout=subprocess.PIPE,
+                timeout=self.timeout,
+            )
+        except subprocess.TimeoutExpired:
+            raise JudgeError(f"pass {self.number} timed out") from None
+        require(result.returncode == 0,
+                f"pass {self.number}: solution exited with status {result.returncode}")
+        if self.trace:
+            print(f"Pass {self.number} output:\n{result.stdout.rstrip()}", file=sys.stderr)
+        return result.stdout.split()
 
 
 def hasty_haul_sample(text):
@@ -85,5 +119,38 @@ def hasty_haul(passes, case, _seed):
             require(result == original, f"pass 2: did not restore room {i} from pass 1")
 
 
+def main():
+    parser = argparse.ArgumentParser(usage="%(prog)s [options] -- command [args ...]")
+    cases = parser.add_mutually_exclusive_group()
+    cases.add_argument("--sample", type=int, default=1, help="sample number (default: 1)")
+    cases.add_argument("--case", type=Path, help="load a custom case from JSON")
+    parser.add_argument("--timeout", type=float, default=5,
+                        help="seconds per reply or pass (default: 5)")
+    parser.add_argument("--trace", action="store_true", help="print judge and solution I/O")
+
+    args = sys.argv[1:]
+    split = args.index("--") if "--" in args else len(args)
+    options = parser.parse_args(args[:split])
+    command = args[split + 1:]
+    if not command:
+        parser.error("provide the solution command after --")
+    if not math.isfinite(options.timeout) or options.timeout <= 0:
+        parser.error("--timeout must be positive and finite")
+
+    try:
+        if options.case:
+            case = json.loads(options.case.read_text())
+        else:
+            sample = Path(__file__).resolve().with_name(f"{options.sample}.in")
+            require(options.sample >= 1 and sample.is_file(), f"no sample {options.sample}")
+            case = hasty_haul_sample(sample.read_text())
+        hasty_haul(Passes(command, options.timeout, options.trace), case, None)
+        print("PASS")
+        return 0
+    except (JudgeError, ValueError, TypeError, KeyError, OSError, subprocess.TimeoutExpired) as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        return 1
+
+
 if __name__ == "__main__":
-    sys.exit(run_judge(__file__, hasty_haul, sample_parser=hasty_haul_sample))
+    sys.exit(main())
