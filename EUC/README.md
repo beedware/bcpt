@@ -1,0 +1,3 @@
+- [2024](https://euc.icpc.global/wp-content/uploads/2024/03/EUC2024_ProblemSet.pdf)
+- [2025](https://euc.icpc.global/wp-content/uploads/2025/03/euc2025-official.pdf)
+- [2026](https://euc.icpc.global/problems/2026/EUC2026-problems.pdf)
