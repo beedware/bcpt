@@ -15,15 +15,25 @@ The Nix development shell (`nix develop`) provides these languages and toolchain
 | [Java 21](https://www.oracle.com/java/technologies/javase/jdk21-0-13-later-archive-downloads.html) | [Java SE 21 documentation](https://docs.oracle.com/en/java/javase/21/) |
 | [Python 3.11](https://buildbot.pypy.org/pypy/)                                                     | [Python 3.11 documentation](https://docs.python.org/3.11/)             |
 
-## Running Tests
+## Building and Running
 
-From a directory using one of the template Makefiles:
+For a new problem, copy the root `Makefile` and the matching starter file
+(`main.c`, `main.cpp`, `Main.java`, or `main.py`) into the problem directory.
+Run `make` there with `c`, `cpp`, `java`, or `python` as the language.
 
-- `make build` builds the program or checks Python syntax.
-- `make run 1` reads from `in/1`. If `out/1` exists, it compares the output exactly,
-  showing a highlighted diff and failing on a mismatch. Otherwise, it prints the
-  program's output. Stderr is saved to `err/1`, replacing the previous log.
-- `make run` without a number reads from standard input.
+- `make cpp` builds the solution. `make python` checks Python syntax.
+- `make cpp run` builds the solution and runs every `*.in` file in the problem
+  directory. For `1.in`, it compares the result to `1.out` if present, or
+  prints the result otherwise. Stderr goes to `1.err`. Git can track the
+  `.in` and `.out` files but ignores the `.err` logs.
+- After the tests, the program runs once more with standard input for manual
+  testing, even if a test failed. With no test files, it goes straight to the
+  manual run. Press Ctrl-D to send end-of-input in the terminal.
+
+Copy the root `hash.sh` into a problem directory and run `./hash.sh` to print a
+six-character source hash. If there is more than one solution, pass a filename
+such as `./hash.sh main.cpp`. C and C++ are preprocessed and stripped of
+whitespace; Java and Python are hashed as written.
 
 ## References
 

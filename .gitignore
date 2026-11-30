@@ -5,8 +5,6 @@
 !/*/**/Main.java
 !/*/**/main.c
 !/NWERC/README.md
-!/templates/**
-/templates/*/err/
 /docs/
 
 ### C ###
@@ -42,7 +40,12 @@
 
 # Executables
 *.exe
-*.out
+!*.in
+!*.out
+main.out
+main.c.out
+main.cpp.out
+*.err
 *.app
 *.i*86
 *.x86_64
