@@ -108,6 +108,7 @@
 
             CODELLDB = "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb";
             DEBUGPY_PYTHON = "${debugPython}/bin/python3";
+            JAVA21_HOME = "${pkgs.jdk21.home}";
 
             shellHook = ''
               for java_debug_jar in ${pkgs.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server/com.microsoft.java.debug.plugin-*.jar; do

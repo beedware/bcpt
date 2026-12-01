@@ -8,13 +8,13 @@ revisit algorithms and data structures, and refine my contest setup as I learn.
 
 The Nix development shell (`nix develop`) provides these languages and toolchains:
 
-| Language                                                                                           | Version-specific documentation                                         |
-| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [C23](https://gcc.gnu.org/gcc-16/)                                                                 | [C23 reference](https://en.cppreference.com/c)                         |
-| [C++23](https://gcc.gnu.org/gcc-16/)                                                               | [C++23 reference](https://en.cppreference.com/cpp)                     |
-| [Java 21](https://www.oracle.com/java/technologies/javase/jdk21-0-13-later-archive-downloads.html) | [Java SE 21 documentation](https://docs.oracle.com/en/java/javase/21/) |
-| [Python 3.11](https://buildbot.pypy.org/pypy/)                                                     | [Python 3.11 documentation](https://docs.python.org/3.11/)             |
-| [Haskell](https://www.haskell.org/ghc/)                                                            | [GHC User’s Guide](https://downloads.haskell.org/ghc/latest/docs/users_guide/) |
+| Language                                                                                           | Version-specific documentation                                                        |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [C23](https://gcc.gnu.org/gcc-16/)                                                                 | [C23 reference](https://en.cppreference.com/c)                                        |
+| [C++23](https://gcc.gnu.org/gcc-16/)                                                               | [C++23 reference](https://en.cppreference.com/cpp)                                    |
+| [Java 21](https://www.oracle.com/java/technologies/javase/jdk21-0-13-later-archive-downloads.html) | [Java SE 21 documentation](https://docs.oracle.com/en/java/javase/21/)                |
+| [Python 3.11](https://buildbot.pypy.org/pypy/)                                                     | [Python 3.11 documentation](https://docs.python.org/3.11/)                            |
+| [Haskell (GHC 9.10.3)](https://www.haskell.org/ghc/)                                               | [GHC 9.10.3 User's Guide](https://downloads.haskell.org/ghc/9.10.3/docs/users_guide/) |
 
 ## References
 

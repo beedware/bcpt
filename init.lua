@@ -21,10 +21,51 @@ require("modus-themes").setup({ styles = { comments = { italic = false }, keywor
 
 vim.cmd.colorscheme "modus"
 
+local clangd = vim.lsp.config.clangd
+vim.lsp.config("clangd_cpp", vim.tbl_deep_extend("force", clangd, {
+  filetypes = { "cpp", "cpp.doxygen" },
+  init_options = { fallbackFlags = { "-std=gnu++23" } },
+}))
+vim.lsp.config("clangd", {
+  filetypes = { "c", "c.doxygen" },
+  init_options = { fallbackFlags = { "-x", "c", "-std=gnu23" } },
+})
+
 local java_debug_jar = vim.env.JAVA_DEBUG_JAR
+local java21_home = vim.env.JAVA21_HOME
+if not java21_home and vim.env.JAVA_HOME then
+  local release = vim.env.JAVA_HOME .. "/release"
+  if vim.fn.filereadable(release) == 1 then
+    for _, line in ipairs(vim.fn.readfile(release)) do
+      if line:match('^JAVA_VERSION="21[."]') then
+        java21_home = vim.env.JAVA_HOME
+        break
+      end
+    end
+  end
+end
+local java_settings = java21_home and {
+  java = {
+    configuration = {
+      runtimes = { { name = "JavaSE-21", path = java21_home, default = true } },
+    },
+  },
+}
 vim.lsp.config("jdtls", {
   init_options = {
     bundles = java_debug_jar and { vim.fn.expand(java_debug_jar) } or {},
+    settings = java_settings or nil,
+  },
+  settings = java_settings or nil,
+})
+
+vim.lsp.config("ty", {
+  settings = {
+    ty = {
+      configuration = {
+        environment = { ["python-version"] = "3.11" },
+      },
+    },
   },
 })
 
@@ -39,6 +80,7 @@ vim.lsp.config("hls", {
 
 vim.lsp.enable {
   "clangd",
+  "clangd_cpp",
   "hls",
   "jdtls",
   "ty",
