@@ -4,7 +4,6 @@
 LANGUAGES := c cpp haskell java python
 LANGUAGE := $(filter $(LANGUAGES),$(MAKECMDGOALS))
 PARTS := one two
-build_root := .aoc-build
 makefile := $(lastword $(MAKEFILE_LIST))
 
 .PHONY: help clean
@@ -15,7 +14,9 @@ help:
 	@echo "Inputs: <part>.inp and <part>.*.inp (numbered samples also run for part one)."
 
 clean:
-	@$(RM) -r -- $(build_root)
+	@for part in $(PARTS); do \
+		$(RM) -- "$$part" "$$part.o" "$$part.hi" "$$part.class" "$$part"\$$*.class "$$part.pyc" || exit $$?; \
+	done
 	@for input in *.inp; do \
 		[ -f "$$input" ] || continue; \
 		$(RM) -- "$${input%.inp}.err" || exit $$?; \
@@ -43,9 +44,8 @@ GHCFLAGS := -O2 -Wall
 JAVACFLAGS := --release 21 -encoding UTF-8
 JAVAFLAGS := -Dfile.encoding=UTF-8
 
-build_dir := $(build_root)/$(LANGUAGE)
-artifact := solution
-program = ./$(build_dir)/$$part/$(artifact)
+output_ext :=
+program = ./$$part
 
 ifeq ($(LANGUAGE),c)
 ext := c
@@ -55,15 +55,15 @@ ext := cpp
 compile = $(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $< -o $@ $(LDLIBS)
 else ifeq ($(LANGUAGE),haskell)
 ext := hs
-compile = $(GHC) $(GHCFLAGS) -outputdir $(@D) $< -o $@
+compile = $(GHC) $(GHCFLAGS) -fforce-recomp $< -o $@
 else ifeq ($(LANGUAGE),java)
 ext := java
-artifact := .compiled
-compile = $(JAVAC) $(JAVACFLAGS) -d $(@D) $< && touch $@
-program = $(JAVA) $(JAVAFLAGS) -cp $(build_dir)/$$part "$$part"
+output_ext := .class
+compile = $(JAVAC) $(JAVACFLAGS) -d . $<
+program = $(JAVA) $(JAVAFLAGS) -cp . "$$part"
 else
 ext := py
-artifact := solution.pyc
+output_ext := .pyc
 compile = $(PYTHON) -c 'import py_compile, sys; py_compile.compile(sys.argv[1], sys.argv[2], doraise=True)' $< $@
 program = $(PYTHON) "$$part.py"
 endif
@@ -73,16 +73,15 @@ ifeq ($(parts),)
 $(error No $(LANGUAGE) solutions found; expected one.$(ext) or two.$(ext))
 endif
 
-outputs := $(addprefix $(build_dir)/,$(addsuffix /$(artifact),$(parts)))
+outputs := $(addsuffix $(output_ext),$(parts))
 
 .PHONY: $(LANGUAGE) run
 $(LANGUAGE): $(outputs)
 
-$(outputs): $(build_dir)/%/$(artifact): %.$(ext) $(makefile)
-	@mkdir -p -- $(@D)
+$(outputs): %$(output_ext): %.$(ext) $(makefile)
 	@$(compile)
 
-ifneq ($(filter c cpp,$(LANGUAGE)),)
+ifeq ($(output_ext),)
 .PHONY: FORCE
 $(outputs): FORCE
 endif

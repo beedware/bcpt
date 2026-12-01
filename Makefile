@@ -10,8 +10,7 @@ help:
 	@echo "       make clean"
 
 clean:
-	@$(RM) -- main Main Main.o Main.hi Main.class Main\$$*.class __pycache__/main.*.pyc
-	@rmdir -- __pycache__ 2>/dev/null || :
+	@$(RM) -- main Main Main.o Main.hi Main.class Main\$$*.class main.pyc
 	@for input in *.inp; do \
 		[ -f "$$input" ] || continue; \
 		$(RM) -- "$${input%.inp}.err" || exit $$?; \
@@ -61,13 +60,13 @@ compile = $(JAVAC) $(JAVACFLAGS) $(source)
 program = $(JAVA) $(JAVAFLAGS) -cp . Main
 else
 source := main.py
-compile = $(PYTHON) -m py_compile $(source)
+output := main.pyc
+compile = $(PYTHON) -c 'import py_compile, sys; py_compile.compile(sys.argv[1], sys.argv[2], doraise=True)' $(source) $(output)
 program = $(PYTHON) $(source)
 endif
 
 .PHONY: $(LANGUAGE) run
 
-ifneq ($(output),)
 $(LANGUAGE): $(output)
 	@:
 
@@ -77,10 +76,6 @@ $(output): $(source) Makefile
 ifneq ($(filter c cpp,$(LANGUAGE)),)
 .PHONY: FORCE
 $(output): FORCE
-endif
-else
-$(LANGUAGE): $(source)
-	@$(compile)
 endif
 
 run: $(LANGUAGE)
