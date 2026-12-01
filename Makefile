@@ -65,9 +65,9 @@ endif
 run: $(LANGUAGE)
 	@status=0; actual=; \
 	trap 'if [ -n "$$actual" ]; then rm -f "$$actual"; fi' EXIT; \
-	for input in *.in; do \
+	for input in *.inp; do \
 		[ -f "$$input" ] || continue; \
-		test=$${input%.in}; \
+		test=$${input%.inp}; \
 		printf 'Test %s\n' "$$test" >&2; \
 		if [ -f "$$test.out" ]; then \
 			[ -n "$$actual" ] || actual=$$(mktemp) || exit 1; \

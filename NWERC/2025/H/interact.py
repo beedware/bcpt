@@ -141,7 +141,7 @@ def main():
         if options.case:
             case = json.loads(options.case.read_text())
         else:
-            sample = Path(__file__).resolve().with_name(f"{options.sample}.in")
+            sample = Path(__file__).resolve().with_name(f"{options.sample}.inp")
             require(options.sample >= 1 and sample.is_file(), f"no sample {options.sample}")
             case = hasty_haul_sample(sample.read_text())
         hasty_haul(Passes(command, options.timeout, options.trace), case, None)

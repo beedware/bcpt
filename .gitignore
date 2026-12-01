@@ -3,6 +3,7 @@
 !/*/**/main.cpp
 !/*/**/main.py
 !/*/**/Main.java
+!/*/**/Main.hs
 !/*/**/main.c
 !/NWERC/README.md
 !/NWERC/*/*/interact.py
@@ -48,11 +49,12 @@
 
 # Executables
 *.exe
-!*.in
+!*.inp
 !*.out
 main.out
 main.c.out
 main.cpp.out
+main.hs.out
 *.err
 *.app
 *.i*86
@@ -118,6 +120,13 @@ dkms.conf
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+### Haskell ###
+# GHC interfaces and dynamic objects
+*.hi
+*.hie
+*.dyn_hi
+*.dyn_o
 
 ### Python ###
 # Byte-compiled / optimized / DLL files

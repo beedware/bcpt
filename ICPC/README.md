@@ -1,6 +1,6 @@
 # ICPC World Finals
 
-Published examples are stored as `YYYY/A/1.in` and `1.out`. Letters follow
+Published examples are stored as `YYYY/A/1.inp` and `1.out`. Letters follow
 the original contest labels, including P–Z for the 2022 edition. For an
 interactive task, run `python3 interact.py -- ./main.cpp.out` from its
 directory after building your solution.

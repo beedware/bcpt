@@ -22,10 +22,10 @@ For a new problem, copy the root `Makefile` and the matching starter file
 Run `make` there with `c`, `cpp`, `java`, or `python` as the language.
 
 - `make cpp` builds the solution. `make python` checks Python syntax.
-- `make cpp run` builds the solution and runs every `*.in` file in the problem
-  directory. For `1.in`, it compares the result to `1.out` if present, or
+- `make cpp run` builds the solution and runs every `*.inp` file in the problem
+  directory. For `1.inp`, it compares the result to `1.out` if present, or
   prints the result otherwise. Stderr goes to `1.err`. Git can track the
-  `.in` and `.out` files but ignores the `.err` logs.
+  `.inp` and `.out` files but ignores the `.err` logs.
 - After the tests, the program runs once more with standard input for manual
   testing, even if a test failed. With no test files, it goes straight to the
   manual run. Press Ctrl-D to send end-of-input in the terminal.

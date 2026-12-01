@@ -87,7 +87,7 @@ def main():
         if options.case:
             case = json.loads(options.case.read_text())
         else:
-            sample = Path(__file__).resolve().with_name(f"{options.sample}.in")
+            sample = Path(__file__).resolve().with_name(f"{options.sample}.inp")
             require(options.sample >= 1 and sample.is_file(), f"no sample {options.sample}")
             case = str.split(sample.read_text())
         involuted_interference(Passes(command, options.timeout, options.trace), case, seed)
