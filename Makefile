@@ -4,11 +4,20 @@
 LANGUAGES := c cpp haskell java python
 LANGUAGE := $(filter $(LANGUAGES),$(MAKECMDGOALS))
 
-.PHONY: help
+.PHONY: help clean
 help:
 	@echo "Usage: make <c|cpp|haskell|java|python> [run]"
+	@echo "       make clean"
 
-ifneq ($(filter-out help,$(MAKECMDGOALS)),)
+clean:
+	@$(RM) -- main Main Main.o Main.hi Main.class Main\$$*.class __pycache__/main.*.pyc
+	@rmdir -- __pycache__ 2>/dev/null || :
+	@for input in *.inp; do \
+		[ -f "$$input" ] || continue; \
+		$(RM) -- "$${input%.inp}.err" || exit $$?; \
+	done
+
+ifneq ($(filter-out help clean,$(MAKECMDGOALS)),)
 ifneq ($(words $(LANGUAGE)),1)
 $(error Select one language: $(LANGUAGES))
 endif
