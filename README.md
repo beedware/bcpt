@@ -14,6 +14,7 @@ The Nix development shell (`nix develop`) provides these languages and toolchain
 | [C++23](https://gcc.gnu.org/gcc-16/)                                                               | [C++23 reference](https://en.cppreference.com/cpp)                     |
 | [Java 21](https://www.oracle.com/java/technologies/javase/jdk21-0-13-later-archive-downloads.html) | [Java SE 21 documentation](https://docs.oracle.com/en/java/javase/21/) |
 | [Python 3.11](https://buildbot.pypy.org/pypy/)                                                     | [Python 3.11 documentation](https://docs.python.org/3.11/)             |
+| [Haskell](https://www.haskell.org/ghc/)                                                            | [GHC User’s Guide](https://downloads.haskell.org/ghc/latest/docs/users_guide/) |
 
 ## References
 
