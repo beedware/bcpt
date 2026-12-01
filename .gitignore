@@ -5,6 +5,7 @@
 !/*/**/Main.java
 !/*/**/Main.hs
 !/*/**/main.c
+!/AoC/Makefile
 !/AoC/**/one.c
 !/AoC/**/one.cpp
 !/AoC/**/one.hs
