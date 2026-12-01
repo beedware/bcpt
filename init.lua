@@ -28,8 +28,18 @@ vim.lsp.config("jdtls", {
   },
 })
 
+vim.lsp.config("hls", {
+  root_dir = function(bufnr, on_dir)
+    local file = vim.api.nvim_buf_get_name(bufnr)
+    if file ~= "" then
+      on_dir(vim.fs.dirname(file))
+    end
+  end,
+})
+
 vim.lsp.enable {
   "clangd",
+  "hls",
   "jdtls",
   "ty",
 }
@@ -97,19 +107,36 @@ vim.keymap.set({ "n", "v" }, "<leader>dk", dapview.hover, { desc = "Debug: hover
 vim.keymap.set("n", "<leader>dv", dapview.virtual_text_toggle, { desc = "Debug: toggle virtual text" })
 vim.keymap.set("n", "<leader>du", dapview.toggle, { desc = "Debug: toggle UI" })
 
-require("nvim-treesitter").install {
+local treesitter_languages = {
   "c",
   "cpp",
+  "haskell",
   "java",
   "python",
   "nix",
 }
+local function start_treesitter(buf)
+  local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
+  if lang and vim.treesitter.language.add(lang) then
+    vim.treesitter.start(buf, lang)
+  end
+end
+
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "c", "cpp", "java", "python", "nix" },
-  callback = function()
-    vim.treesitter.start()
+  pattern = treesitter_languages,
+  callback = function(event)
+    start_treesitter(event.buf)
   end,
 })
+
+-- The first buffer can open before its parser finishes installing.
+require("nvim-treesitter").install(treesitter_languages):await(vim.schedule_wrap(function()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.api.nvim_buf_is_loaded(buf) and vim.tbl_contains(treesitter_languages, vim.bo[buf].filetype) then
+      start_treesitter(buf)
+    end
+  end
+end))
 
 vim.keymap.set("n", "<leader>gg", ":Neogit<CR>", { desc = "Show neogit" })
 

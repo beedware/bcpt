@@ -49,6 +49,8 @@
 
 # Executables
 *.exe
+main
+Main
 !*.inp
 !*.out
 main.out

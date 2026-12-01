@@ -1,12 +1,12 @@
 .DEFAULT_GOAL := help
 .DELETE_ON_ERROR:
 
-LANGUAGES := c cpp java python
+LANGUAGES := c cpp haskell java python
 LANGUAGE := $(filter $(LANGUAGES),$(MAKECMDGOALS))
 
 .PHONY: help
 help:
-	@echo "Usage: make <c|cpp|java|python> [run]"
+	@echo "Usage: make <c|cpp|haskell|java|python> [run]"
 
 ifneq ($(filter-out help,$(MAKECMDGOALS)),)
 ifneq ($(words $(LANGUAGE)),1)
@@ -19,24 +19,31 @@ endif
 
 CC := gcc
 CXX := g++
+GHC := ghc
 JAVAC := javac
 JAVA := java
 PYTHON := pypy3
 
 CFLAGS := -O2 -g -Wall -Wextra -Wshadow -Wfatal-errors -std=gnu23 -fsanitize=address,undefined
 CXXFLAGS := -O2 -g -Wall -Wextra -Wshadow -Wfatal-errors -std=gnu++23 -fsanitize=address,undefined -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC
+GHCFLAGS := -O2 -Wall
 JAVACFLAGS := --release 21 -encoding UTF-8
 JAVAFLAGS := -Dfile.encoding=UTF-8
 
 ifeq ($(LANGUAGE),c)
 source := main.c
-output := main.c.out
+output := main
 compile = $(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $(source) -o $(output) -lm $(LDLIBS)
 program := ./$(output)
 else ifeq ($(LANGUAGE),cpp)
 source := main.cpp
-output := main.cpp.out
+output := main
 compile = $(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $(source) -o $(output) $(LDLIBS)
+program := ./$(output)
+else ifeq ($(LANGUAGE),haskell)
+source := Main.hs
+output := Main
+compile = $(GHC) $(GHCFLAGS) $(source) -o $(output)
 program := ./$(output)
 else ifeq ($(LANGUAGE),java)
 source := Main.java
@@ -57,6 +64,12 @@ $(LANGUAGE): $(output)
 
 $(output): $(source) Makefile
 	@$(compile)
+
+# C and C++ share an output name, so always build the requested language.
+ifneq ($(filter c cpp,$(LANGUAGE)),)
+.PHONY: FORCE
+$(output): FORCE
+endif
 else
 $(LANGUAGE): $(source)
 	@$(compile)

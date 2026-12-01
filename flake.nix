@@ -17,6 +17,8 @@
           default = pkgs.mkShell {
             packages = with pkgs; [
               gcc
+              ghc
+              haskell-language-server
               jdk
               pypy3
               util-linux
@@ -53,14 +55,16 @@
               fi
 
               alias nvim='NVIM_APPNAME=cimp nvim'
-              alias myg++='g++ -L${pkgs.glibc.static}/lib -x c++ -std=gnu++23 -Wall -O2 -static -pipe -g'
-              alias judgeg++='g++ -L${pkgs.glibc.static}/lib -x c++ -std=gnu++23 -Wall -O2 -static -pipe -DONLINE_JUDGE -DDOMJUDGE'
+              alias myg++='g++ -L${pkgs.glibc.static}/lib -x c++ -std=gnu++23 -Wall -O2 -static -pipe -g -o main'
+              alias judgeg++='g++ -L${pkgs.glibc.static}/lib -x c++ -std=gnu++23 -Wall -O2 -static -pipe -DONLINE_JUDGE -DDOMJUDGE -o main'
               mygcc() {
-                gcc -L${pkgs.glibc.static}/lib -x c -std=gnu23 -Wall -O2 -static -pipe -g "$@" -lm
+                gcc -L${pkgs.glibc.static}/lib -x c -std=gnu23 -Wall -O2 -static -pipe -g -o main "$@" -lm
               }
               judgegcc() {
-                gcc -L${pkgs.glibc.static}/lib -x c -std=gnu23 -Wall -O2 -static -pipe -DONLINE_JUDGE -DDOMJUDGE "$@" -lm
+                gcc -L${pkgs.glibc.static}/lib -x c -std=gnu23 -Wall -O2 -static -pipe -DONLINE_JUDGE -DDOMJUDGE -o main "$@" -lm
               }
+              alias myghc='ghc -O2 -Wall -o Main'
+              alias judgeghc='ghc -O2 -Wall -cpp -DONLINE_JUDGE -DDOMJUDGE -o Main'
               alias myjavac='javac -encoding UTF-8 -sourcepath . -d .'
               alias judgejavac='javac -encoding UTF-8 -sourcepath . -d .'
               alias myjava='taskset -c 3 java -Dfile.encoding=UTF-8 -XX:+UseSerialGC -Xss64m -Xms1920m -Xmx1920m'
