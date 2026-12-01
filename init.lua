@@ -93,6 +93,26 @@ for _, language in ipairs { "c", "cpp" } do
   }
 end
 
+dap.adapters.hdb = {
+  type = "server",
+  host = "127.0.0.1",
+  port = "${port}",
+  executable = {
+    command = "env",
+    args = { "DAP_HOST=127.0.0.1", "DAP_PORT=${port}", "hdb", "server", "--port", "${port}" },
+  },
+}
+dap.configurations.haskell = {
+  {
+    name = "Debug current Haskell file",
+    type = "hdb",
+    request = "launch",
+    projectRoot = "${fileDirname}",
+    entryFile = "${fileBasename}",
+    entryPoint = "main",
+  },
+}
+
 require("dap-python").setup(vim.env.DEBUGPY_PYTHON or "python3")
 
 vim.keymap.set("n", "<Right>", dap.step_into, { desc = "Debug: step into" })
@@ -129,7 +149,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- The first buffer can open before its parser finishes installing.
 require("nvim-treesitter").install(treesitter_languages):await(vim.schedule_wrap(function()
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
     if vim.api.nvim_buf_is_loaded(buf) and vim.tbl_contains(treesitter_languages, vim.bo[buf].filetype) then

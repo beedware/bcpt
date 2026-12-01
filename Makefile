@@ -74,7 +74,6 @@ $(LANGUAGE): $(output)
 $(output): $(source) Makefile
 	@$(compile)
 
-# C and C++ share an output name, so always build the requested language.
 ifneq ($(filter c cpp,$(LANGUAGE)),)
 .PHONY: FORCE
 $(output): FORCE
