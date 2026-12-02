@@ -1,11 +1,17 @@
+import bisect
+import collections
+import heapq
+import itertools
+import math
 import sys
+from collections import Counter, defaultdict, deque
 
-readline = sys.stdin.buffer.readline
+input = sys.stdin.readline
 
 
-def solve():
+def main():
     pass
 
 
 if __name__ == "__main__":
-    solve()
+    main()

@@ -1,41 +1,28 @@
 import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.util.StringTokenizer;
+import java.util.*;
 
 public class Main {
-    static final class FastInput {
-        private final BufferedReader reader = new BufferedReader(
-                new InputStreamReader(System.in, StandardCharsets.UTF_8));
-        private StringTokenizer tokens = new StringTokenizer("");
 
-        String next() throws IOException {
-            while (!tokens.hasMoreTokens()) {
-                String line = reader.readLine();
-                if (line == null) {
-                    throw new EOFException("Expected another input token");
-                }
-                tokens = new StringTokenizer(line);
-            }
-            return tokens.nextToken();
-        }
+    static BufferedReader br = new BufferedReader(
+        new InputStreamReader(System.in)
+    );
+    static StringTokenizer st;
 
-        int nextInt() throws IOException {
-            return Integer.parseInt(next());
+    static String next() throws IOException {
+        while (st == null || !st.hasMoreTokens()) {
+            st = new StringTokenizer(br.readLine());
         }
-
-        long nextLong() throws IOException {
-            return Long.parseLong(next());
-        }
+        return st.nextToken();
     }
 
-    static void solve(FastInput in, PrintWriter out) throws IOException {
+    static int nextInt() throws IOException {
+        return Integer.parseInt(next());
+    }
+
+    static long nextLong() throws IOException {
+        return Long.parseLong(next());
     }
 
     public static void main(String[] args) throws IOException {
-        FastInput in = new FastInput();
-        PrintWriter out = new PrintWriter(new BufferedWriter(
-                new OutputStreamWriter(System.out, StandardCharsets.UTF_8)));
-        solve(in, out);
-        out.flush();
     }
 }
