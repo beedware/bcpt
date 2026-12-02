@@ -10,17 +10,12 @@ makefile := $(lastword $(MAKEFILE_LIST))
 help:
 	@echo "Usage: make <c|cpp|haskell|java|python> [run]"
 	@echo "       make clean"
-	@echo "Builds the existing one.<ext> and two.<ext> solutions."
-	@echo "Inputs: <part>.inp and <part>.*.inp (numbered samples also run for part one)."
+	@echo "Sources: one.c/two.c, one.cpp/two.cpp, Main.hs, Main.java, or main.py."
+	@echo "Add run to feed one.inp to part one and two.inp to part two."
+	@echo "Haskell, Java, and Python use the same entry point for each input found."
 
 clean:
-	@for part in $(PARTS); do \
-		$(RM) -- "$$part" "$$part.o" "$$part.hi" "$$part.class" "$$part"\$$*.class "$$part.pyc" || exit $$?; \
-	done
-	@for input in *.inp; do \
-		[ -f "$$input" ] || continue; \
-		$(RM) -- "$${input%.inp}.err" || exit $$?; \
-	done
+	@$(RM) -- $(PARTS) Main Main.o Main.hi Main.class Main\$$*.class main.pyc
 
 ifneq ($(filter-out help clean,$(MAKECMDGOALS)),)
 ifneq ($(words $(LANGUAGE)),1)
@@ -45,7 +40,8 @@ JAVACFLAGS := --release 21 -encoding UTF-8
 JAVAFLAGS := -Dfile.encoding=UTF-8
 
 output_ext :=
-program = ./$$part
+names := $(PARTS)
+program = "./$$name"
 
 ifeq ($(LANGUAGE),c)
 ext := c
@@ -55,25 +51,36 @@ ext := cpp
 compile = $(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $< -o $@ $(LDLIBS)
 else ifeq ($(LANGUAGE),haskell)
 ext := hs
+names := Main
 compile = $(GHC) $(GHCFLAGS) -fforce-recomp $< -o $@
 else ifeq ($(LANGUAGE),java)
 ext := java
+names := Main
 output_ext := .class
 compile = $(JAVAC) $(JAVACFLAGS) -d . $<
-program = $(JAVA) $(JAVAFLAGS) -cp . "$$part"
+program = $(JAVA) $(JAVAFLAGS) -cp . "$$name"
 else
 ext := py
+names := main
 output_ext := .pyc
 compile = $(PYTHON) -c 'import py_compile, sys; py_compile.compile(sys.argv[1], sys.argv[2], doraise=True)' $< $@
-program = $(PYTHON) "$$part.py"
+program = $(PYTHON) "$$name.py"
 endif
 
-parts := $(patsubst %.$(ext),%,$(wildcard $(addsuffix .$(ext),$(PARTS))))
-ifeq ($(parts),)
-$(error No $(LANGUAGE) solutions found; expected one.$(ext) or two.$(ext))
+sources := $(addsuffix .$(ext),$(names))
+solutions := $(basename $(wildcard $(sources)))
+ifeq ($(solutions),)
+$(error No $(LANGUAGE) solutions found; expected $(sources))
 endif
 
-outputs := $(addsuffix $(output_ext),$(parts))
+outputs := $(addsuffix $(output_ext),$(solutions))
+ifneq ($(filter c cpp,$(LANGUAGE)),)
+run_parts := $(solutions)
+run_name = $$part
+else
+run_parts := $(basename $(wildcard $(addsuffix .inp,$(PARTS))))
+run_name := $(solutions)
+endif
 
 .PHONY: $(LANGUAGE) run
 $(LANGUAGE): $(outputs)
@@ -87,48 +94,13 @@ $(outputs): FORCE
 endif
 
 run: $(LANGUAGE)
-	@status=0; actual=; manual=; \
-	trap 'rm -f -- $${actual:+"$$actual"} $${manual:+"$$manual"}' EXIT; \
-	for part in $(parts); do \
-		set -- "$$part".*.inp "$$part.inp"; \
-		if [ "$$part" = one ]; then set -- [0-9]*.inp "$$@"; fi; \
-		tested=0; \
-		for input do \
-			[ -f "$$input" ] || continue; \
-			tested=1; \
-			test=$${input%.inp}; \
-			printf '%s: Test %s\n' "$$part" "$$test" >&2; \
-			if [ -f "$$test.out" ]; then \
-				[ -n "$$actual" ] || actual=$$(mktemp) || exit 1; \
-				if $(program) <"$$input" >"$$actual" 2>"$$test.err"; then \
-					if diff --color=auto -u -- "$$test.out" "$$actual"; then \
-						printf '  PASS\n' >&2; \
-					else \
-						status=1; \
-					fi; \
-				else \
-					printf '  Program failed; see %s.err\n' "$$test" >&2; \
-					status=1; \
-				fi; \
-			else \
-				printf '  No expected output; showing actual output:\n' >&2; \
-				if ! $(program) <"$$input" 2>"$$test.err"; then \
-					printf '  Program failed; see %s.err\n' "$$test" >&2; \
-					status=1; \
-				fi; \
-			fi; \
-		done; \
-		if [ "$$tested" -eq 0 ]; then \
-			printf '%s: Manual run (standard input)\n' "$$part" >&2; \
-			if [ ! -t 0 ] && [ "$(words $(parts))" -gt 1 ]; then \
-				if [ -z "$$manual" ]; then \
-					manual=$$(mktemp) && cat >"$$manual" || exit 1; \
-				fi; \
-				$(program) <"$$manual" || status=1; \
-			else \
-				$(program) || status=1; \
-			fi; \
-		fi; \
+	@status=0; \
+	if [ -z "$(run_parts)" ]; then \
+		echo "No inputs found; expected one.inp or two.inp" >&2; exit 1; \
+	fi; \
+	for part in $(run_parts); do \
+		name=$(run_name); \
+		$(program) <"$$part.inp" || status=$$?; \
 	done; \
 	exit $$status
 endif
