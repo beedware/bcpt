@@ -6,16 +6,6 @@
 !/*/**/Main.hs
 !/*/**/main.c
 !/AoC/Makefile
-!/AoC/**/one.c
-!/AoC/**/one.cpp
-!/AoC/**/one.hs
-!/AoC/**/one.java
-!/AoC/**/one.py
-!/AoC/**/two.c
-!/AoC/**/two.cpp
-!/AoC/**/two.hs
-!/AoC/**/two.java
-!/AoC/**/two.py
 !/NWERC/README.md
 !/NWERC/*/*/interact.py
 !/NWERC/*/*/README.md
