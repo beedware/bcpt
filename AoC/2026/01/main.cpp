@@ -31,32 +31,26 @@ vi k_frequent(const vi& nums, int k, bool most_freq = true) {
     return result;
 }
 
+int get_id(const vi& result) {
+    int id = 1;
+    for (int num : result)
+        id *= num;
+    return id;
+}
+
 int main() {
     cin.tie(0)->sync_with_stdio(0);
     cin.exceptions(cin.failbit);
 
-    constexpr int k = 3;
     int n; cin >> n;
     vi nums(n);
     for (int& num : nums) {
         cin >> num;
     }
-
-    ll id = 1;
-    vi result = k_frequent(nums, k);
-    for (int num : result)
-        id *= num;
     
-    cout << id << endl;
-
-    result = k_frequent(nums, k, false);
-
-    id = 1;
-    for (int num : result) {
-        id *= num;
-    }
-
-    cout << id << endl;
+    constexpr int k = 3;
+    cout << get_id(k_frequent(nums, k)) << '\n';
+    cout << get_id(k_frequent(nums, k, false)) << endl;
 
     return 0;
 }
