@@ -84,23 +84,19 @@ run: $(LANGUAGE)
 	for input in *.inp; do \
 		[ -f "$$input" ] || continue; \
 		test=$${input%.inp}; \
-		printf 'Test %s\n' "$$test" >&2; \
+		printf '%s\n' "--- $$input ---"; \
 		if [ -f "$$test.out" ]; then \
 			[ -n "$$actual" ] || actual=$$(mktemp) || exit 1; \
-			if $(program) <"$$input" >"$$actual" 2>"$$test.err"; then \
-				if diff --color=auto -u -- "$$test.out" "$$actual"; then \
-					printf '  PASS\n' >&2; \
-				else \
-					status=1; \
-				fi; \
+			if $(program) <"$$input" >"$$actual" 2>"$$test.err" && \
+				diff -q -- "$$test.out" "$$actual" >/dev/null; then \
+				printf 'PASS\n'; \
 			else \
-				printf '  Program failed; see %s.err\n' "$$test" >&2; \
+				printf 'FAIL\n'; \
 				status=1; \
 			fi; \
 		else \
-			printf '  No expected output; showing actual output:\n' >&2; \
 			if ! $(program) <"$$input" 2>"$$test.err"; then \
-				printf '  Program failed; see %s.err\n' "$$test" >&2; \
+				printf 'FAIL\n'; \
 				status=1; \
 			fi; \
 		fi; \
