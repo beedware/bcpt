@@ -6,48 +6,18 @@ using namespace std;
 typedef vector<int> vi;
 
 constexpr int MOD = 6;
+const string COLORS = "roygbv";
 
 int get_value(char c) {
-    switch (c) {
-        case 'r':
-            return 0;
-        case 'o':
-            return 1;
-        case 'y':
-            return 2;
-        case 'g':
-            return 3;
-        case 'b':
-            return 4;
-        case 'v':
-            return 5;
-    }
-    return -1;
-} 
+    return COLORS.find(c);
+}
 
 char get_wp(int n) {
-    switch (n) {
-        case 0:
-            return 'r';
-        case 1:
-            return 'o';
-        case 2:
-            return 'y';
-        case 3:
-            return 'g';
-        case 4:
-            return 'b';
-        case 5:
-            return 'v';
-    }
-    return ' ';
+    return COLORS[n];
 }
 
 int get_distance(int u, int v) {
-    if (u < v) {
-        return v - u;
-    }
-    return MOD + v - u;
+    return (v - u + MOD - 1) % MOD + 1;
 }
 
 int get_total_distance(string program) {
