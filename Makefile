@@ -11,10 +11,6 @@ help:
 
 clean:
 	@$(RM) -- main Main Main.o Main.hi Main.class Main\$$*.class main.pyc
-	@for input in *.inp; do \
-		[ -f "$$input" ] || continue; \
-		$(RM) -- "$${input%.inp}.err" || exit $$?; \
-	done
 
 ifneq ($(filter-out help clean,$(MAKECMDGOALS)),)
 ifneq ($(words $(LANGUAGE)),1)
@@ -87,21 +83,22 @@ run: $(LANGUAGE)
 		printf '%s\n' "--- $$input ---"; \
 		if [ -f "$$test.out" ]; then \
 			[ -n "$$actual" ] || actual=$$(mktemp) || exit 1; \
-			if $(program) <"$$input" >"$$actual" 2>"$$test.err" && \
+			if $(program) <"$$input" >"$$actual" && \
 				diff -q -- "$$test.out" "$$actual" >/dev/null; then \
 				printf 'PASS\n'; \
 			else \
 				printf 'FAIL\n'; \
+				diff -u --color=always -- "$$test.out" "$$actual" || :; \
 				status=1; \
 			fi; \
 		else \
-			if ! $(program) <"$$input" 2>"$$test.err"; then \
+			if ! $(program) <"$$input"; then \
 				printf 'FAIL\n'; \
 				status=1; \
 			fi; \
 		fi; \
 	done; \
-	printf 'Manual run (standard input)\n' >&2; \
+	printf '%s\n' '--- manual.inp ---' >&2; \
 	$(program) || exit $$?; \
 	exit $$status
 endif
