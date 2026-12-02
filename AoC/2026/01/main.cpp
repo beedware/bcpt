@@ -2,10 +2,11 @@
 using namespace std;
 
 #define sz(x) (int)x.size()
+#define all(x) begin(x), end(x)
 typedef vector<int> vi;
 typedef long long ll;
 
-vi top_k_frequent(const vi& nums, int k) {
+vi k_frequent(const vi& nums, int k, bool most_freq = true) {
     if (k <= 0) return {};
 
     unordered_map<int, int> freq;
@@ -17,29 +18,10 @@ vi top_k_frequent(const vi& nums, int k) {
         counts[count].emplace_back(num);
 
     vi result;
-    for (const auto& bucket : counts | views::reverse) {
-        for (int num : bucket) {
-            result.emplace_back(num);
-            if (sz(result) == k)
-                return result;
-        }
+    if (most_freq) {
+        reverse(all(counts));
     }
-    return result;
-}
-
-vi bot_k_frequent(vi nums, int k) {
-    if (k <= 0) return {};
-
-    unordered_map<int, int> freq;
-    for (int num : nums) 
-        ++freq[num];
-
-    vector<vi> buckets(sz(nums) + 1);
-    for (const auto& [num, count] : freq)
-        buckets[count].emplace_back(num);
-
-    vi result;
-    for (const auto& bucket : buckets) {
+    for (const auto& bucket : counts) {
         for (int num : bucket) {
             result.emplace_back(num);
             if (sz(result) == k)
@@ -61,13 +43,13 @@ int main() {
     }
 
     ll id = 1;
-    vi result = top_k_frequent(nums, k);
+    vi result = k_frequent(nums, k);
     for (int num : result)
         id *= num;
     
     cout << id << endl;
 
-    result = bot_k_frequent(nums, k);
+    result = k_frequent(nums, k, false);
 
     id = 1;
     for (int num : result) {
