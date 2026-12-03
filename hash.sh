@@ -8,7 +8,7 @@ fi
 
 if (( $# == 0 )); then
     sources=()
-    for source in main.c main.cpp Main.java main.py; do
+    for source in main.c main.cpp Main.hs Main.java main.py; do
         if [[ -f $source ]]; then
             sources+=("$source")
         fi
@@ -28,7 +28,7 @@ fi
 digest=$(
     case $source in
         *.c|*.cpp) cpp -dD -P "$source" | tr -d '[:space:]' ;;
-        *.java|*.py) cat -- "$source" ;;
+        *.hs|*.java|*.py) cat -- "$source" ;;
         -) cpp -dD -P | tr -d '[:space:]' ;;
         *) echo "Unsupported source file: $source" >&2; exit 2 ;;
     esac | md5sum
