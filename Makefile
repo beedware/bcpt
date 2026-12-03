@@ -2,103 +2,44 @@
 .DELETE_ON_ERROR:
 
 LANGUAGES := c cpp haskell java python
-LANGUAGE := $(filter $(LANGUAGES),$(MAKECMDGOALS))
 
-.PHONY: help clean
+ifneq ($(word 2,$(filter $(LANGUAGES),$(MAKECMDGOALS))),)
+$(error Select one language: $(LANGUAGES))
+endif
+
+.PHONY: help clean $(LANGUAGES)
 help:
-	@echo "Usage: make <c|cpp|haskell|java|python> [run]"
+	@echo "Usage: make <c|cpp|haskell|java|python>"
 	@echo "       make clean"
 
 clean:
 	@$(RM) -- main Main Main.o Main.hi Main.class Main\$$*.class main.pyc
 
-ifneq ($(filter-out help clean,$(MAKECMDGOALS)),)
-ifneq ($(words $(LANGUAGE)),1)
-$(error Select one language: $(LANGUAGES))
-endif
-
-ifneq ($(filter-out $(LANGUAGE) run,$(MAKECMDGOALS)),)
-$(error Usage: make $(LANGUAGE) [run])
-endif
-
 CC := gcc
 CXX := g++
 GHC := ghc
 JAVAC := javac
-JAVA := java
 PYTHON := pypy3
 
 CFLAGS := -O2 -g -Wall -Wextra -Wshadow -Wfatal-errors -std=gnu23 -fsanitize=address,undefined
 CXXFLAGS := -O2 -g -Wall -Wextra -Wshadow -Wfatal-errors -std=gnu++23 -fsanitize=address,undefined -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC
 GHCFLAGS := -O2 -Wall
 JAVACFLAGS := --release 21 -encoding UTF-8
-JAVAFLAGS := -Dfile.encoding=UTF-8
 
-ifeq ($(LANGUAGE),c)
-source := main.c
-output := main
-compile = $(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $(source) -o $(output) -lm $(LDLIBS)
-program := ./$(output)
-else ifeq ($(LANGUAGE),cpp)
-source := main.cpp
-output := main
-compile = $(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $(source) -o $(output) $(LDLIBS)
-program := ./$(output)
-else ifeq ($(LANGUAGE),haskell)
-source := Main.hs
-output := Main
-compile = $(GHC) $(GHCFLAGS) $(source) -o $(output)
-program := ./$(output)
-else ifeq ($(LANGUAGE),java)
-source := Main.java
-output := Main.class
-compile = $(JAVAC) $(JAVACFLAGS) $(source)
-program = $(JAVA) $(JAVAFLAGS) -cp . Main
-else
-source := main.py
-output := main.pyc
-compile = $(PYTHON) -c 'import py_compile, sys; py_compile.compile(sys.argv[1], sys.argv[2], doraise=True)' $(source) $(output)
-program = $(PYTHON) $(source)
-endif
+c: main.c
+	@$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) $< -o main -lm $(LDLIBS)
 
-.PHONY: $(LANGUAGE) run
+cpp: main.cpp
+	@$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $< -o main $(LDLIBS)
 
-$(LANGUAGE): $(output)
-	@:
+haskell: Main
+Main: Main.hs Makefile
+	@$(GHC) $(GHCFLAGS) $< -o $@
 
-$(output): $(source) Makefile
-	@$(compile)
+java: Main.class
+Main.class: Main.java Makefile
+	@$(JAVAC) $(JAVACFLAGS) $<
 
-ifneq ($(filter c cpp,$(LANGUAGE)),)
-.PHONY: FORCE
-$(output): FORCE
-endif
-
-run: $(LANGUAGE)
-	@status=0; actual=; \
-	trap 'if [ -n "$$actual" ]; then rm -f "$$actual"; fi' EXIT; \
-	for input in *.inp; do \
-		[ -f "$$input" ] || continue; \
-		test=$${input%.inp}; \
-		printf '%s\n' "--- $$input ---"; \
-		if [ -f "$$test.out" ]; then \
-			[ -n "$$actual" ] || actual=$$(mktemp) || exit 1; \
-			if $(program) <"$$input" >"$$actual" && \
-				diff -q -- "$$test.out" "$$actual" >/dev/null; then \
-				printf 'PASS\n'; \
-			else \
-				printf 'FAIL\n'; \
-				diff -u --color=always -- "$$test.out" "$$actual" || :; \
-				status=1; \
-			fi; \
-		else \
-			if ! $(program) <"$$input"; then \
-				printf 'FAIL\n'; \
-				status=1; \
-			fi; \
-		fi; \
-	done; \
-	printf '%s\n' '--- manual.inp ---' >&2; \
-	$(program) || exit $$?; \
-	exit $$status
-endif
+python: main.pyc
+main.pyc: main.py Makefile
+	@$(PYTHON) -c 'import py_compile, sys; py_compile.compile(sys.argv[1], sys.argv[2], doraise=True)' $< $@
