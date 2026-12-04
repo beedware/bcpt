@@ -21,11 +21,9 @@ pii get_floor(const string& inp) {
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
-    cin.exceptions(cin.failbit);
 
-    int n; cin >> n;
-    while (n--) {
-        string inp; cin >> inp;
+    string inp;
+    while (cin >> inp) {
         auto [floor, basement] = get_floor(inp);
         cout << floor << ' ' << basement << endl;
     }
