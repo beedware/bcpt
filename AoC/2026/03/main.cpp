@@ -54,11 +54,12 @@ int get_rotated_squares(vector<string>& grid) {
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
-    cin.exceptions(cin.failbit);
 
-    int n; cin >> n;
-    vector<string> grid(n);
-    for (string& row : grid) cin >> row;
+    vector<string> grid;
+    string row;
+    while (cin >> row) {
+        grid.emplace_back(row);
+    }
     
     cout << get_squares(grid) << endl;
     cout << get_rotated_squares(grid) << endl;

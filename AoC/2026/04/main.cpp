@@ -27,22 +27,14 @@ int get_k(const string& barcode) {
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
-    cin.exceptions(cin.failbit);
-
-    int n; cin >> n;
-    vector<string> barcodes(n);
-    for (string& barcode : barcodes) cin >> barcode;
 
     int total = 0;
-    for (const string& barcode : barcodes) {
+    string long_barcode, barcode;
+    while (cin >> barcode) {
         total += get_k(barcode);
-    }
-    cout << total << endl;
-
-    string long_barcode = "";
-    for (const string& barcode : barcodes) {
         long_barcode += barcode;
     }
+    cout << total << endl;
     cout << get_k(long_barcode) << endl;
 
     return 0;

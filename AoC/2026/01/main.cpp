@@ -40,12 +40,11 @@ int get_id(const vi& result) {
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
-    cin.exceptions(cin.failbit);
 
-    int n; cin >> n;
-    vi nums(n);
-    for (int& num : nums) {
-        cin >> num;
+    vi nums;
+    int num;
+    while (cin >> num) {
+        nums.emplace_back(num);
     }
     
     constexpr int k = 3;
