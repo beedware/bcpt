@@ -6,13 +6,13 @@ using namespace std;
 
 int get_k(const string& barcode) {
     rep (k, 1, sz(barcode) + 1) {
-        vector<char> seen(k, '?');
+        string seen(k, '?');
         bool valid = true;
         rep (i, 0, sz(barcode)) {
-            if (barcode[i] == '?') continue; 
-            if (seen[i % k] == barcode[i]) continue; 
-            if (seen[i % k] == '?') { 
-                seen[i % k] = barcode[i];
+            char& c = seen[i % k];
+            if (barcode[i] == '?' || c == barcode[i]) continue; 
+            if (c == '?') { 
+                c = barcode[i];
             } else {
                 valid = false;
                 break;
