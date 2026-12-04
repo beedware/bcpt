@@ -145,27 +145,27 @@
 
               alias nvim='NVIM_APPNAME=cimp nvim'
               alias myg++='g++ -L${pkgs.glibc.static}/lib -x c++ -std=gnu++23 -Wall -O2 -static -pipe -g -o main'
-              alias judgeg++='g++ -L${pkgs.glibc.static}/lib -x c++ -std=gnu++23 -Wall -O2 -static -pipe -DONLINE_JUDGE -DDOMJUDGE -o main'
+              alias judgeg++='g++ -L${pkgs.glibc.static}/lib -x c++ -std=gnu++23 -Wall -O2 -static -pipe -DJUDGE=1 -o main'
               mygcc() {
                 gcc -L${pkgs.glibc.static}/lib -x c -std=gnu23 -Wall -O2 -static -pipe -g -o main "$@" -lm
               }
               judgegcc() {
-                gcc -L${pkgs.glibc.static}/lib -x c -std=gnu23 -Wall -O2 -static -pipe -DONLINE_JUDGE -DDOMJUDGE -o main "$@" -lm
+                gcc -L${pkgs.glibc.static}/lib -x c -std=gnu23 -Wall -O2 -static -pipe -DJUDGE=1 -o main "$@" -lm
               }
               alias myghc='ghc -O2 -Wall -o Main'
-              alias judgeghc='ghc -O2 -Wall -cpp -DONLINE_JUDGE -DDOMJUDGE -o Main'
+              alias judgeghc='ghc -O2 -Wall -cpp -DJUDGE=1 -o Main'
               alias myjavac='javac -encoding UTF-8 -sourcepath . -d .'
               alias judgejavac='javac -encoding UTF-8 -sourcepath . -d .'
               alias myjava='taskset -c 3 java -Dfile.encoding=UTF-8 -XX:+UseSerialGC -Xss64m -Xms1920m -Xmx1920m'
-              alias judgejava='taskset -c 3 java -Dfile.encoding=UTF-8 -DONLINE_JUDGE -DDOMJUDGE -XX:+UseSerialGC -Xss64m -Xms1920m -Xmx1920m'
+              alias judgejava='taskset -c 3 java -Dfile.encoding=UTF-8 -DJUDGE=1 -XX:+UseSerialGC -Xss64m -Xms1920m -Xmx1920m'
               alias mypython3compile='pypy3 -m py_compile'
               alias judgepython3compile='pypy3 -m py_compile'
               alias mypython3='pypy3'
-              alias judgepython3='env ONLINE_JUDGE=1 DOMJUDGE=1 pypy3'
+              alias judgepython3='env JUDGE=1 pypy3'
               alias mypypy3compile='pypy3 -m py_compile'
               alias judgepypy3compile='pypy3 -m py_compile'
               alias mypypy3='pypy3'
-              alias judgepypy3='env ONLINE_JUDGE=1 DOMJUDGE=1 pypy3'
+              alias judgepypy3='env JUDGE=1 pypy3'
               alias printfile='submit --print'
             '';
           };
