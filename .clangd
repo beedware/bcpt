@@ -1,0 +1,5 @@
+If:
+  PathMatch: '.*\.(cpp|cc|cxx|hpp|hh|hxx)$'
+CompileFlags:
+  Remove: [-std=*]
+  Add: [-std=gnu++23]
