@@ -34,7 +34,7 @@ from time import *
 from typing import *
 
 
-def main():
+def main() -> None:
     pass
 
 
