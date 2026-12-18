@@ -11,7 +11,6 @@
       devShells = nixpkgs.lib.genAttrs systems (system:
         let
           pkgs = import nixpkgs { inherit system; };
-          debugPython = pkgs.python3.withPackages (ps: [ ps.debugpy ]);
 
           bindists = {
             x86_64-linux = {
@@ -86,36 +85,23 @@
         {
           default = pkgs.mkShell {
             packages = with pkgs; [
+              gnumake
               gcc
+              gdb
               ghc
-              haskell-language-server
               hdb
-              jdk
+              jdk21
               pypy3
+              (writeShellScriptBin "pdb" ''exec ${pypy3}/bin/pypy3 -m pdb "$@"'')
               util-linux
-              clang-tools
-              vscode-extensions.vadimcn.vscode-lldb
-              debugPython
-              ty
               uv
-              jdt-language-server
-              vscode-extensions.vscjava.vscode-java-debug
               tree-sitter
               curl
               gnutar
               gzip
             ];
 
-            CODELLDB = "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb";
-            DEBUGPY_PYTHON = "${debugPython}/bin/python3";
-            JAVA21_HOME = "${pkgs.jdk21.home}";
-
             shellHook = ''
-              for java_debug_jar in ${pkgs.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server/com.microsoft.java.debug.plugin-*.jar; do
-                export JAVA_DEBUG_JAR="$java_debug_jar"
-              done
-              unset java_debug_jar
-
               BCPT=$(git rev-parse --show-toplevel 2>/dev/null) || BCPT=
               export BCPT
 
@@ -154,7 +140,7 @@
               }
               alias myghc='ghc -O2 -Wall -o Main'
               alias judgeghc='ghc -O2 -Wall -cpp -DJUDGE=1 -o Main'
-              alias myjavac='javac -encoding UTF-8 -sourcepath . -d .'
+              alias myjavac='javac -g -encoding UTF-8 -sourcepath . -d .'
               alias judgejavac='javac -encoding UTF-8 -sourcepath . -d .'
               alias myjava='taskset -c 3 java -Dfile.encoding=UTF-8 -XX:+UseSerialGC -Xss64m -Xms1920m -Xmx1920m'
               alias judgejava='taskset -c 3 java -Dfile.encoding=UTF-8 -DJUDGE=1 -XX:+UseSerialGC -Xss64m -Xms1920m -Xmx1920m'
